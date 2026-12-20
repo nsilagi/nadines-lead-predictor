@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LeadPredictor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" role="img">
+            <path d="M4 3h16v10.5c0 4.1-3 7.1-8 8.5-5-1.4-8-4.4-8-8.5V3Z"></path>
+            <path d="m8 12 2.5 2.5L16 9"></path>
+          </svg>
+        </div>
+        <h1>LeadPredictor</h1>
+      </div>
+    </header>
+
+    <div class="dashboard-grid">
+      <aside class="input-card card">
+        <div class="field-group">
+          <label for="language">Language</label>
+          <div class="select-wrap">
+            <span class="language-flag" aria-hidden="true">🇺🇸</span>
+            <select id="language" name="language">
+              <option>English</option>
+              <option>Български</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="currency">Currency</label>
+          <div class="select-wrap currency-wrap">
+            <select id="currency" name="currency">
+              <option>$ US Dollar</option>
+              <option>€ Euro</option>
+              <option>лв. BGN</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="campaign-start">Campaign Start</label>
+          <input id="campaign-start" type="date" value="2026-05-08">
+        </div>
+
+        <div class="field-group">
+          <label for="campaign-end">Campaign End</label>
+          <input id="campaign-end" type="date" value="2026-11-04">
+        </div>
+
+        <div class="field-group">
+          <label for="total-revenue">Total Revenue</label>
+          <div class="input-prefix">
+            <span>$</span>
+            <input id="total-revenue" type="number" value="10000" min="0">
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="order-value">Avg. Order Value</label>
+          <div class="input-prefix">
+            <span>$</span>
+            <input id="order-value" type="number" value="1000" min="0">
+          </div>
+        </div>
+      </aside>
+
+      <section class="results-column">
+        <div class="top-results">
+          <section class="chart-card card" aria-label="Prospects by month">
+            <div class="chart">
+              <div class="y-label">Months</div>
+              <div class="plot">
+                <div class="month-row">
+                  <span class="month-number">1</span>
+                  <div class="bar-track" style="--prospects-width: 16%; --leads-width: 4%; --customers-width: 2%">
+                    <span class="bar bar-prospects"></span>
+                    <span class="bar bar-leads"></span>
+                    <span class="bar bar-customers"></span>
+                    <div class="tooltip" aria-label="Month #1: Prospects 20, Leads 4, Customers 2">
+                      <strong>Month #1</strong>
+                      <span>Prospects: 20</span>
+                      <span>Leads: 4</span>
+                      <span>Customers: 2</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="month-row">
+                  <span class="month-number">2</span>
+                  <div class="bar-track" style="--prospects-width: 34%; --leads-width: 8%; --customers-width: 3.2%">
+                    <span class="bar bar-prospects"></span>
+                    <span class="bar bar-leads"></span>
+                    <span class="bar bar-customers"></span>
+                    <div class="tooltip" aria-label="Month #2: Prospects 42, Leads 8, Customers 4">
+                      <strong>Month #2</strong>
+                      <span>Prospects: 42</span>
+                      <span>Leads: 8</span>
+                      <span>Customers: 4</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="month-row">
+                  <span class="month-number">3</span>
+                  <div class="bar-track" style="--prospects-width: 52.5%; --leads-width: 10.8%; --customers-width: 4.2%">
+                    <span class="bar bar-prospects"></span>
+                    <span class="bar bar-leads"></span>
+                    <span class="bar bar-customers"></span>
+                    <div class="tooltip" aria-label="Month #3: Prospects 63, Leads 13, Customers 5">
+                      <strong>Month #3</strong>
+                      <span>Prospects: 63</span>
+                      <span>Leads: 13</span>
+                      <span>Customers: 5</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="month-row">
+                  <span class="month-number">4</span>
+                  <div class="bar-track" style="--prospects-width: 68%; --leads-width: 14.2%; --customers-width: 5.8%">
+                    <span class="bar bar-prospects"></span>
+                    <span class="bar bar-leads"></span>
+                    <span class="bar bar-customers"></span>
+                    <div class="tooltip" aria-label="Month #4: Prospects 82, Leads 18, Customers 7">
+                      <strong>Month #4</strong>
+                      <span>Prospects: 82</span>
+                      <span>Leads: 18</span>
+                      <span>Customers: 7</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="month-row">
+                  <span class="month-number">5</span>
+                  <div class="bar-track" style="--prospects-width: 86%; --leads-width: 18%; --customers-width: 7.5%">
+                    <span class="bar bar-prospects"></span>
+                    <span class="bar bar-leads"></span>
+                    <span class="bar bar-customers"></span>
+                    <div class="tooltip" aria-label="Month #5: Prospects 104, Leads 23, Customers 9">
+                      <strong>Month #5</strong>
+                      <span>Prospects: 104</span>
+                      <span>Leads: 23</span>
+                      <span>Customers: 9</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="month-row">
+                  <span class="month-number">6</span>
+                  <div class="bar-track" style="--prospects-width: 100%; --leads-width: 20%; --customers-width: 8%">
+                    <span class="bar bar-prospects"></span>
+                    <span class="bar bar-leads"></span>
+                    <span class="bar bar-customers"></span>
+                    <div class="tooltip" aria-label="Month #6: Prospects 125, Leads 25, Customers 10">
+                      <strong>Month #6</strong>
+                      <span>Prospects: 125</span>
+                      <span>Leads: 25</span>
+                      <span>Customers: 10</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="grid-lines" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+
+              <div class="x-axis">
+                <span>0 people</span>
+                <span>20 people</span>
+                <span>40 people</span>
+                <span>60 people</span>
+                <span>80 people</span>
+                <span>100 people</span>
+                <span>120 people</span>
+              </div>
+            </div>
+          </section>
+
+          <aside class="metric-list">
+            <article class="metric-card card" style="--bar-width:100%; --card-alpha:0.22">
+              <div class="metric-heading">
+                <div class="metric-title">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v12H3zM8 7V5h8v2"></path></svg>
+                  <h2>Prospects</h2>
+                </div>
+                <span class="metric-percent">100%</span>
+              </div>
+              <strong class="metric-value">125</strong>
+              <div class="metric-progress"><span></span></div>
+            </article>
+
+            <article class="metric-card card" style="--bar-width:20%; --card-alpha:0.38">
+              <div class="metric-heading">
+                <div class="metric-title">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M5 21v-2a7 7 0 0 1 14 0v2z"></path></svg>
+                  <h2>Leads</h2>
+                </div>
+                <span class="metric-percent">20%</span>
+              </div>
+              <strong class="metric-value">25</strong>
+              <div class="metric-progress"><span></span></div>
+            </article>
+
+            <article class="metric-card card" style="--bar-width:8%; --card-alpha:0.55">
+              <div class="metric-heading">
+                <div class="metric-title">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="3"></circle><path d="M7 10h10l1 3-2 2-1 6H9l-1-6-2-2z"></path></svg>
+                  <h2>Customers</h2>
+                </div>
+                <span class="metric-percent">8%</span>
+              </div>
+              <strong class="metric-value">10</strong>
+              <div class="metric-progress"><span></span></div>
+            </article>
+          </aside>
+        </div>
+
+        <section class="sliders-card card" aria-label="Response rates">
+          <div class="slider-field">
+            <label for="lead-rate">Lead Response Rate</label>
+            <div class="slider-line">
+              <input id="lead-rate" type="range" min="0" max="100" value="40" style="--value:40%">
+              <output for="lead-rate">40.00%</output>
+            </div>
+          </div>
+
+          <div class="slider-field">
+            <label for="prospect-rate">Prospect Response Rate</label>
+            <div class="slider-line">
+              <input id="prospect-rate" type="range" min="0" max="100" value="20" style="--value:20%">
+              <output for="prospect-rate">20.00%</output>
+            </div>
+          </div>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
