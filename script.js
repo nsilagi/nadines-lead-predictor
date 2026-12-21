@@ -1,5 +1,7 @@
 const state = {
   months: 0,
+  leadRate: 40,
+  prospectRate: 20,
 };
 
 const datePattern = /^\d{4}-\d{2}-\d{2}$/;
@@ -87,7 +89,7 @@ if (!chartPlot) {
   throw new Error("The monthly chart plot is missing.");
 }
 
-function renderChartRows(monthsCount) {
+function renderChartRows(monthsCount, prospectsTotal, leadsTotal, customersTotal, axisMax) {
   if (!Number.isInteger(monthsCount) || monthsCount < 1) {
     throw new RangeError("The chart requires at least one month.");
   }
@@ -97,14 +99,23 @@ function renderChartRows(monthsCount) {
     throw new Error("The monthly chart grid lines are missing.");
   }
 
+  const axisLabels = document.querySelectorAll(".x-axis span");
+  if (axisLabels.length < 2) {
+    throw new Error("The monthly chart X-axis labels are missing.");
+  }
+  axisLabels.forEach((label, index) => {
+    const value = Math.round(axisMax * (index / (axisLabels.length - 1)));
+    label.textContent = `${value} people`;
+  });
+
   chartPlot.querySelectorAll(".month-row").forEach((row) => row.remove());
 
   const rows = document.createDocumentFragment();
   for (let month = 1; month <= monthsCount; month += 1) {
     const ratio = month / monthsCount;
-    const prospects = Math.round(125 * ratio);
-    const leads = Math.round(25 * ratio);
-    const customers = Math.round(10 * ratio);
+    const prospects = Math.round(prospectsTotal * ratio);
+    const leads = Math.round(leadsTotal * ratio);
+    const customers = Math.round(customersTotal * ratio);
 
     const row = document.createElement("div");
     row.className = "month-row";
@@ -117,15 +128,15 @@ function renderChartRows(monthsCount) {
     barTrack.className = "bar-track";
     barTrack.style.setProperty(
       "--prospects-width",
-      `${Math.min(100, (prospects / 120) * 100)}%`,
+      `${Math.min(100, (prospects / axisMax) * 100)}%`,
     );
     barTrack.style.setProperty(
       "--leads-width",
-      `${Math.min(100, (leads / 120) * 100)}%`,
+      `${Math.min(100, (leads / axisMax) * 100)}%`,
     );
     barTrack.style.setProperty(
       "--customers-width",
-      `${Math.min(100, (customers / 120) * 100)}%`,
+      `${Math.min(100, (customers / axisMax) * 100)}%`,
     );
 
     const prospectsBar = document.createElement("span");
@@ -170,11 +181,82 @@ function renderChartRows(monthsCount) {
 const campaignStartInput = document.getElementById("campaign-start");
 const campaignEndInput = document.getElementById("campaign-end");
 const campaignDateWarning = document.getElementById("campaign-date-warning");
+const revenueInput = document.getElementById("total-revenue");
+const orderValueInput = document.getElementById("order-value");
 let lastCampaignDates;
+
+function formatPercentage(value) {
+  if (!Number.isFinite(value)) {
+    return "0%";
+  }
+
+  return `${Number(value.toFixed(1))}%`;
+}
+
+function updateCalculator() {
+  const revenueValue = revenueInput.valueAsNumber;
+  const orderValue = orderValueInput.valueAsNumber;
+  const revenue = Number.isFinite(revenueValue) && revenueValue > 0
+    ? revenueValue
+    : 0;
+  let customers = 0;
+  let leads = 0;
+  let prospects = 0;
+  let conversionRate = 0;
+
+  if (
+    Number.isFinite(orderValue) &&
+    orderValue > 0 &&
+    Number.isFinite(state.leadRate) &&
+    state.leadRate > 0 &&
+    Number.isFinite(state.prospectRate) &&
+    state.prospectRate > 0
+  ) {
+    customers = revenue / orderValue;
+    leads = (customers * 100) / state.leadRate;
+    prospects = (leads * 100) / state.prospectRate;
+
+    if (![customers, leads, prospects].every(Number.isFinite)) {
+      customers = 0;
+      leads = 0;
+      prospects = 0;
+    } else if (prospects > 0) {
+      conversionRate = (customers / prospects) * 100;
+    }
+  }
+
+  const axisMax = Math.max(120, Math.ceil(prospects / 20) * 20);
+  const chartAxisMax = Number.isFinite(axisMax) ? axisMax : prospects;
+  const metricCards = document.querySelectorAll(".metric-list .metric-card");
+  if (metricCards.length !== 3) {
+    throw new Error("The three calculator metric cards are missing.");
+  }
+
+  const metrics = [
+    { value: prospects, percentage: prospects > 0 ? 100 : 0 },
+    { value: leads, percentage: prospects > 0 ? state.prospectRate : 0 },
+    { value: customers, percentage: conversionRate },
+  ];
+
+  metricCards.forEach((card, index) => {
+    const valueElement = card.querySelector(".metric-value");
+    const percentageElement = card.querySelector(".metric-percent");
+    if (!valueElement || !percentageElement) {
+      throw new Error("A calculator metric card is missing its value or percentage.");
+    }
+
+    const metric = metrics[index];
+    valueElement.textContent = String(Math.round(metric.value));
+    percentageElement.textContent = formatPercentage(metric.percentage);
+    card.style.setProperty("--bar-width", `${metric.percentage}%`);
+  });
+
+  renderChartRows(state.months, prospects, leads, customers, chartAxisMax);
+}
 
 function setCampaignMonths(months) {
   state.months = months;
-  renderChartRows(state.months);
+  updateCalculator();
   console.log("Campaign months:", state.months);
 }
 
@@ -281,15 +363,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
   updateSliderUI(leadRateSlider, leadRateOutput);
   updateSliderUI(prospectRateSlider, prospectRateOutput);
+  updateCalculator();
 
   leadRateSlider.addEventListener("input", () => {
     updateSliderUI(leadRateSlider, leadRateOutput);
     state.leadRate = Number(leadRateSlider.value);
+    updateCalculator();
   });
   prospectRateSlider.addEventListener("input", () => {
     updateSliderUI(prospectRateSlider, prospectRateOutput);
     state.prospectRate = Number(prospectRateSlider.value);
+    updateCalculator();
   });
 });
+
+revenueInput.addEventListener("input", updateCalculator);
+orderValueInput.addEventListener("input", updateCalculator);
 
 updateCampaignMonths();
