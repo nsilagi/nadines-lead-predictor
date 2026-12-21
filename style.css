@@ -585,3 +585,107 @@ body {
     left: 53%;
   }
 }
+
+@media (max-width: 900px) {
+  body {
+    min-width: 0;
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+    align-items: flex-start;
+  }
+
+  .app-shell {
+    width: 100%;
+    height: auto;
+    max-height: none;
+    margin: 0 auto;
+  }
+
+  .dashboard-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    flex: none;
+    min-height: 0;
+  }
+
+  .input-card {
+    height: auto;
+    justify-content: flex-start;
+    gap: 12px;
+    order: 1;
+  }
+
+  .results-column,
+  .top-results {
+    display: contents;
+  }
+
+  .chart-card {
+    height: 320px;
+    order: 2;
+  }
+
+  .sliders-card {
+    order: 3;
+  }
+
+  .metric-list {
+    order: 4;
+  }
+
+  .metric-list {
+    grid-template-rows: repeat(3, minmax(110px, auto));
+  }
+
+  .sliders-card {
+    min-height: 145px;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 8px;
+  }
+
+  .app-shell {
+    padding: 12px;
+  }
+
+  .app-header {
+    margin-bottom: 10px;
+  }
+
+  .brand h1 {
+    font-size: 22px;
+  }
+
+  .input-card,
+  .chart-card,
+  .sliders-card {
+    padding: 12px;
+  }
+
+  .chart {
+    padding-left: 42px;
+  }
+
+  .x-axis {
+    font-size: 8px;
+  }
+
+  .sliders-card {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    gap: 12px;
+  }
+
+  .slider-line {
+    grid-template-columns: minmax(0, 1fr) 70px;
+    gap: 6px;
+  }
+
+  .metric-card {
+    padding: 12px;
+  }
+}
