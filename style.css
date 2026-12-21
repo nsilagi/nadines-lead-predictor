@@ -117,6 +117,22 @@ body {
   gap: 5px;
 }
 
+.campaign-end-group {
+  position: relative;
+}
+
+.date-warning {
+  position: absolute;
+  top: calc(100% + 3px);
+  left: 0;
+  z-index: 4;
+  max-width: 100%;
+  margin: 0;
+  color: #f87171;
+  font-size: 11px;
+  line-height: 1.2;
+}
+
 .field-group label,
 .slider-field label {
   color: var(--muted);
