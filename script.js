@@ -183,7 +183,19 @@ const campaignEndInput = document.getElementById("campaign-end");
 const campaignDateWarning = document.getElementById("campaign-date-warning");
 const revenueInput = document.getElementById("total-revenue");
 const orderValueInput = document.getElementById("order-value");
+const revenueWarning = document.getElementById("revenue-warning");
+const orderValueWarning = document.getElementById("order-value-warning");
 let lastCampaignDates;
+
+function updateFieldValidation(input, warning, value, message) {
+  const isInvalid = !Number.isFinite(value) || value <= 0;
+  warning.textContent = isInvalid ? message : "";
+  if (isInvalid) {
+    input.setAttribute("aria-invalid", "true");
+  } else {
+    input.removeAttribute("aria-invalid");
+  }
+}
 
 function formatPercentage(value) {
   if (!Number.isFinite(value)) {
@@ -196,6 +208,18 @@ function formatPercentage(value) {
 function updateCalculator() {
   const revenueValue = revenueInput.valueAsNumber;
   const orderValue = orderValueInput.valueAsNumber;
+  updateFieldValidation(
+    revenueInput,
+    revenueWarning,
+    revenueValue,
+    "Revenue must be greater than 0",
+  );
+  updateFieldValidation(
+    orderValueInput,
+    orderValueWarning,
+    orderValue,
+    "Order value must be greater than 0",
+  );
   const revenue = Number.isFinite(revenueValue) && revenueValue > 0
     ? revenueValue
     : 0;

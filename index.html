@@ -59,16 +59,18 @@
           <label for="total-revenue">Total Revenue</label>
           <div class="input-prefix">
             <span>$</span>
-            <input id="total-revenue" type="number" value="10000" min="0">
+            <input id="total-revenue" type="number" value="10000" min="0" aria-describedby="revenue-warning">
           </div>
+          <p id="revenue-warning" class="field-warning" role="status" aria-live="polite"></p>
         </div>
 
         <div class="field-group">
           <label for="order-value">Avg. Order Value</label>
           <div class="input-prefix">
             <span>$</span>
-            <input id="order-value" type="number" value="1000" min="0">
+            <input id="order-value" type="number" value="1000" min="0" aria-describedby="order-value-warning">
           </div>
+          <p id="order-value-warning" class="field-warning" role="status" aria-live="polite"></p>
         </div>
       </aside>
 
