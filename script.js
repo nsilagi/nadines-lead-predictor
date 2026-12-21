@@ -3,7 +3,87 @@ const state = {
   leadRate: 40,
   prospectRate: 20,
   currency: "$",
+  language: "en",
 };
+
+const translations = {
+  en: {
+    language: "Language",
+    currency: "Currency",
+    campaignStart: "Campaign Start",
+    campaignEnd: "Campaign End",
+    totalRevenue: "Total Revenue",
+    avgOrderValue: "Avg. Order Value",
+    months: "Months",
+    prospects: "Prospects",
+    leads: "Leads",
+    customers: "Customers",
+    leadResponseRate: "Lead Response Rate",
+    prospectResponseRate: "Prospect Response Rate",
+    peopleUnit: "people",
+    monthPrefix: "Month #",
+    chartDescription: "Prospects by month",
+    responseRates: "Response rates",
+    missingDates: "Please select both start and end dates",
+    invalidYear: "Enter a valid year between {min} and {max}",
+    reversedDates: "Start date cannot be after end date",
+    maximumDuration: "Maximum campaign duration is 24 months",
+    revenueInvalid: "Revenue must be greater than 0",
+    orderValueInvalid: "Order value must be greater than 0",
+  },
+  bg: {
+    language: "Език",
+    currency: "Валута",
+    campaignStart: "Начало на кампанията",
+    campaignEnd: "Край на кампанията",
+    totalRevenue: "Общи приходи",
+    avgOrderValue: "Средна стойност на поръчка",
+    months: "Месеци",
+    prospects: "Потенциални клиенти",
+    leads: "Лийдове",
+    customers: "Клиенти",
+    leadResponseRate: "Процент отговори от лийдове",
+    prospectResponseRate: "Процент отговори от потенциални клиенти",
+    peopleUnit: "души",
+    monthPrefix: "Месец #",
+    chartDescription: "Потенциални клиенти по месеци",
+    responseRates: "Проценти на отговор",
+    missingDates: "Моля, изберете начална и крайна дата",
+    invalidYear: "Въведете валидна година между {min} и {max}",
+    reversedDates: "Началната дата не може да бъде след крайната дата",
+    maximumDuration: "Максималната продължителност на кампанията е 24 месеца",
+    revenueInvalid: "Приходите трябва да бъдат по-големи от 0",
+    orderValueInvalid: "Средната стойност на поръчка трябва да бъде по-голяма от 0",
+  },
+  es: {
+    language: "Idioma",
+    currency: "Moneda",
+    campaignStart: "Inicio de campaña",
+    campaignEnd: "Fin de campaña",
+    totalRevenue: "Ingresos totales",
+    avgOrderValue: "Valor medio de pedido",
+    months: "Meses",
+    prospects: "Prospectos",
+    leads: "Leads",
+    customers: "Clientes",
+    leadResponseRate: "Tasa de respuesta de leads",
+    prospectResponseRate: "Tasa de respuesta de prospectos",
+    peopleUnit: "personas",
+    monthPrefix: "Mes #",
+    chartDescription: "Prospectos por mes",
+    responseRates: "Tasas de respuesta",
+    missingDates: "Selecciona las fechas de inicio y fin",
+    invalidYear: "Introduce un año válido entre {min} y {max}",
+    reversedDates: "La fecha de inicio no puede ser posterior a la fecha de fin",
+    maximumDuration: "La duración máxima de la campaña es de 24 meses",
+    revenueInvalid: "Los ingresos deben ser mayores que 0",
+    orderValueInvalid: "El valor medio del pedido debe ser mayor que 0",
+  },
+};
+
+function getTranslation(key) {
+  return translations[state.language][key];
+}
 
 const datePattern = /^\d{4}-\d{2}-\d{2}$/;
 const dayInMilliseconds = 86400000;
@@ -106,7 +186,7 @@ function renderChartRows(monthsCount, prospectsTotal, leadsTotal, customersTotal
   }
   axisLabels.forEach((label, index) => {
     const value = Math.round(axisMax * (index / (axisLabels.length - 1)));
-    label.textContent = `${value} people`;
+    label.textContent = `${value} ${getTranslation("peopleUnit")}`;
   });
 
   chartPlot.querySelectorAll(".month-row").forEach((row) => row.remove());
@@ -153,17 +233,17 @@ function renderChartRows(monthsCount, prospectsTotal, leadsTotal, customersTotal
     tooltip.className = "tooltip row-tooltip";
     tooltip.setAttribute(
       "aria-label",
-      `Month #${month}: Prospects ${prospects}, Leads ${leads}, Customers ${customers}`,
+      `${getTranslation("monthPrefix")}${month}: ${getTranslation("prospects")} ${prospects}, ${getTranslation("leads")} ${leads}, ${getTranslation("customers")} ${customers}`,
     );
 
     const tooltipTitle = document.createElement("strong");
-    tooltipTitle.textContent = `Month #${month}`;
+    tooltipTitle.textContent = `${getTranslation("monthPrefix")}${month}`;
     tooltip.append(tooltipTitle);
 
     for (const [label, value] of [
-      ["Prospects", prospects],
-      ["Leads", leads],
-      ["Customers", customers],
+      [getTranslation("prospects"), prospects],
+      [getTranslation("leads"), leads],
+      [getTranslation("customers"), customers],
     ]) {
       const tooltipValue = document.createElement("span");
       tooltipValue.textContent = `${label}: ${value}`;
@@ -189,6 +269,16 @@ const orderValueWarning = document.getElementById("order-value-warning");
 const currencySelect = document.getElementById("currency");
 const currencyPrefixes = document.querySelectorAll(".input-prefix span");
 let lastCampaignDates;
+let campaignWarningKey = "";
+
+function setCampaignWarning(key) {
+  campaignWarningKey = key;
+  campaignDateWarning.textContent = key
+    ? getTranslation(key)
+      .replace("{min}", String(minYear))
+      .replace("{max}", String(maxYear))
+    : "";
+}
 
 function updateCurrency() {
   const currency = state.currency;
@@ -205,12 +295,13 @@ function updateCurrency() {
 currencySelect.addEventListener("change", () => {
   state.currency = currencySelect.value;
   updateCurrency();
+  localStorage.setItem("leadPredictorCurrency", state.currency);
 });
 updateCurrency();
 
-function updateFieldValidation(input, warning, value, message) {
+function updateFieldValidation(input, warning, value, messageKey) {
   const isInvalid = !Number.isFinite(value) || value <= 0;
-  warning.textContent = isInvalid ? message : "";
+  warning.textContent = isInvalid ? getTranslation(messageKey) : "";
   if (isInvalid) {
     input.setAttribute("aria-invalid", "true");
   } else {
@@ -233,13 +324,13 @@ function updateCalculator() {
     revenueInput,
     revenueWarning,
     revenueValue,
-    "Revenue must be greater than 0",
+    "revenueInvalid",
   );
   updateFieldValidation(
     orderValueInput,
     orderValueWarning,
     orderValue,
-    "Order value must be greater than 0",
+    "orderValueInvalid",
   );
   const revenue = Number.isFinite(revenueValue) && revenueValue > 0
     ? revenueValue
@@ -321,24 +412,24 @@ function updateCampaignMonths() {
   campaignEndInput.max = `${maxYear}-12-31`;
 
   if (!startDateStr || !endDateStr) {
-    const warning = "Please select both start and end dates";
-    campaignDateWarning.textContent = warning;
+    const warningKey = "missingDates";
+    setCampaignWarning(warningKey);
     campaignStartInput.setAttribute("aria-invalid", String(!startDateStr));
     campaignEndInput.setAttribute("aria-invalid", String(!endDateStr));
     setCampaignMonths(1);
-    console.warn(warning);
+    console.warn(getTranslation(warningKey));
     return;
   }
 
   const startYearOutOfRange = isYearOutOfRange(startDateStr);
   const endYearOutOfRange = isYearOutOfRange(endDateStr);
   if (startYearOutOfRange || endYearOutOfRange) {
-    const warning = `Enter a valid year between ${minYear} and ${maxYear}`;
-    campaignDateWarning.textContent = warning;
+    const warningKey = "invalidYear";
+    setCampaignWarning(warningKey);
     campaignStartInput.setAttribute("aria-invalid", String(startYearOutOfRange));
     campaignEndInput.setAttribute("aria-invalid", String(endYearOutOfRange));
     setCampaignMonths(1);
-    console.warn(warning);
+    console.warn(campaignDateWarning.textContent);
     return;
   }
 
@@ -346,39 +437,78 @@ function updateCampaignMonths() {
   const endDate = parseCampaignDate(endDateStr);
 
   if (!startDate || !endDate) {
-    const warning = "Please select both start and end dates";
-    campaignDateWarning.textContent = warning;
+    const warningKey = "missingDates";
+    setCampaignWarning(warningKey);
     campaignStartInput.setAttribute("aria-invalid", String(!startDate));
     campaignEndInput.setAttribute("aria-invalid", String(!endDate));
     setCampaignMonths(1);
-    console.warn(warning);
+    console.warn(getTranslation(warningKey));
     return;
   }
 
   if (startDate > endDate) {
-    const warning = "Start date cannot be after end date";
-    campaignDateWarning.textContent = warning;
+    const warningKey = "reversedDates";
+    setCampaignWarning(warningKey);
     campaignStartInput.setAttribute("aria-invalid", "true");
     campaignEndInput.setAttribute("aria-invalid", "true");
     setCampaignMonths(1);
-    console.warn(warning);
+    console.warn(getTranslation(warningKey));
     return;
   }
 
-  campaignDateWarning.textContent = "";
+  setCampaignWarning("");
   campaignStartInput.removeAttribute("aria-invalid");
   campaignEndInput.removeAttribute("aria-invalid");
 
   const calculatedMonths = getCampaignMonths(startDateStr, endDateStr);
   if (calculatedMonths > 24 || exceedsMaximumDuration(startDate, endDate)) {
-    const warning = "Maximum campaign duration is 24 months";
-    campaignDateWarning.textContent = warning;
+    const warningKey = "maximumDuration";
+    setCampaignWarning(warningKey);
     setCampaignMonths(24);
-    console.warn(warning);
+    console.warn(getTranslation(warningKey));
   } else {
     setCampaignMonths(calculatedMonths);
   }
 }
+
+const languageFlags = {
+  en: '<svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" fill="#fff"/><path fill="#b22234" d="M0 0h20v1.08H0zm0 2.15h20v1.08H0zm0 2.15h20v1.08H0zm0 2.15h20v1.08H0zm0 2.15h20v1.08H0zm0 2.15h20v1.08H0zm0 2.15h20V14H0z"/><path fill="#3c3b6e" d="M0 0h9v7.5H0z"/><g fill="#fff"><circle cx="1.5" cy="1.2" r=".35"/><circle cx="3.5" cy="1.2" r=".35"/><circle cx="5.5" cy="1.2" r=".35"/><circle cx="7.5" cy="1.2" r=".35"/><circle cx="2.5" cy="2.5" r=".35"/><circle cx="4.5" cy="2.5" r=".35"/><circle cx="6.5" cy="2.5" r=".35"/><circle cx="1.5" cy="3.8" r=".35"/><circle cx="3.5" cy="3.8" r=".35"/><circle cx="5.5" cy="3.8" r=".35"/><circle cx="7.5" cy="3.8" r=".35"/><circle cx="2.5" cy="5.1" r=".35"/><circle cx="4.5" cy="5.1" r=".35"/><circle cx="6.5" cy="5.1" r=".35"/><circle cx="1.5" cy="6.4" r=".35"/><circle cx="3.5" cy="6.4" r=".35"/><circle cx="5.5" cy="6.4" r=".35"/><circle cx="7.5" cy="6.4" r=".35"/></g></svg>',
+  bg: '<svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" fill="#d62612"/><path fill="#fff" d="M0 0h20v4.67H0z"/><path fill="#00966e" d="M0 4.67h20v4.66H0z"/></svg>',
+  es: '<svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" fill="#aa151b"/><path fill="#f1bf00" d="M0 3.5h20v7H0z"/></svg>',
+};
+
+function setLanguage(lang) {
+  if (!Object.prototype.hasOwnProperty.call(translations, lang)) {
+    throw new RangeError(`Unsupported language: ${lang}`);
+  }
+
+  state.language = lang;
+  document.documentElement.lang = lang;
+  const languageSelect = document.getElementById("language");
+  languageSelect.value = lang;
+  document.querySelector(".language-flag").innerHTML = languageFlags[lang];
+
+  document.querySelectorAll("[data-i18n]").forEach((element) => {
+    const key = element.dataset.i18n;
+    element.textContent = getTranslation(key);
+  });
+  document.querySelector(".chart-card").setAttribute(
+    "aria-label",
+    getTranslation("chartDescription"),
+  );
+  document.querySelector(".sliders-card").setAttribute(
+    "aria-label",
+    getTranslation("responseRates"),
+  );
+
+  updateCalculator();
+  setCampaignWarning(campaignWarningKey);
+  localStorage.setItem("leadPredictorLanguage", lang);
+}
+
+document.getElementById("language").addEventListener("change", (event) => {
+  setLanguage(event.currentTarget.value);
+});
 
 campaignStartInput.addEventListener("input", updateCampaignMonths);
 campaignStartInput.addEventListener("change", updateCampaignMonths);
@@ -386,6 +516,15 @@ campaignEndInput.addEventListener("input", updateCampaignMonths);
 campaignEndInput.addEventListener("change", updateCampaignMonths);
 
 document.addEventListener("DOMContentLoaded", () => {
+  const savedCurrency = localStorage.getItem("leadPredictorCurrency");
+  const savedCurrencyIsAvailable = Array.from(currencySelect.options)
+    .some((option) => option.value === savedCurrency);
+  if (savedCurrency && savedCurrencyIsAvailable) {
+    currencySelect.value = savedCurrency;
+  }
+  state.currency = currencySelect.value;
+  updateCurrency();
+
   const leadRateSlider = document.getElementById("lead-rate");
   const prospectRateSlider = document.getElementById("prospect-rate");
   const leadRateOutput = document.querySelector('output[for="lead-rate"]');
@@ -426,3 +565,9 @@ revenueInput.addEventListener("input", updateCalculator);
 orderValueInput.addEventListener("input", updateCalculator);
 
 updateCampaignMonths();
+const savedLanguage = localStorage.getItem("leadPredictorLanguage");
+setLanguage(
+  savedLanguage && Object.prototype.hasOwnProperty.call(translations, savedLanguage)
+    ? savedLanguage
+    : "en",
+);

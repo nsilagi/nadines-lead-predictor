@@ -23,18 +23,19 @@
     <div class="dashboard-grid">
       <aside class="input-card card">
         <div class="field-group">
-          <label for="language">Language</label>
+          <label for="language" data-i18n="language">Language</label>
           <div class="select-wrap">
-            <span class="language-flag" aria-hidden="true">🇺🇸</span>
+            <span class="language-flag" aria-hidden="true"></span>
             <select id="language" name="language">
-              <option>English</option>
-              <option>Български</option>
+              <option value="en">English</option>
+              <option value="bg">Български</option>
+              <option value="es">Español</option>
             </select>
           </div>
         </div>
 
         <div class="field-group">
-          <label for="currency">Currency</label>
+          <label for="currency" data-i18n="currency">Currency</label>
           <div class="select-wrap currency-wrap">
             <select id="currency" name="currency">
               <option value="$" selected>USD ($)</option>
@@ -60,18 +61,18 @@
         </div>
 
         <div class="field-group">
-          <label for="campaign-start">Campaign Start</label>
+          <label for="campaign-start" data-i18n="campaignStart">Campaign Start</label>
           <input id="campaign-start" type="date" value="2026-05-08" min="2000-01-01" max="2100-12-31">
         </div>
 
         <div class="field-group campaign-end-group">
-          <label for="campaign-end">Campaign End</label>
+          <label for="campaign-end" data-i18n="campaignEnd">Campaign End</label>
           <input id="campaign-end" type="date" value="2026-11-04" min="2000-01-01" max="2100-12-31" aria-describedby="campaign-date-warning">
           <p id="campaign-date-warning" class="date-warning" role="status" aria-live="polite"></p>
         </div>
 
         <div class="field-group">
-          <label for="total-revenue">Total Revenue</label>
+          <label for="total-revenue" data-i18n="totalRevenue">Total Revenue</label>
           <div class="input-prefix">
             <span>$</span>
             <input id="total-revenue" type="number" value="10000" min="0" aria-describedby="revenue-warning">
@@ -80,7 +81,7 @@
         </div>
 
         <div class="field-group">
-          <label for="order-value">Avg. Order Value</label>
+          <label for="order-value" data-i18n="avgOrderValue">Avg. Order Value</label>
           <div class="input-prefix">
             <span>$</span>
             <input id="order-value" type="number" value="1000" min="0" aria-describedby="order-value-warning">
@@ -93,7 +94,7 @@
         <div class="top-results">
           <section class="chart-card card" aria-label="Prospects by month">
             <div class="chart">
-              <div class="y-label">Months</div>
+              <div class="y-label" data-i18n="months">Months</div>
               <div class="plot">
                 <div class="month-row">
                   <span class="month-number">1</span>
@@ -202,7 +203,7 @@
               <div class="metric-heading">
                 <div class="metric-title">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v12H3zM8 7V5h8v2"></path></svg>
-                  <h2>Prospects</h2>
+                  <h2 data-i18n="prospects">Prospects</h2>
                 </div>
                 <span class="metric-percent">100%</span>
               </div>
@@ -214,7 +215,7 @@
               <div class="metric-heading">
                 <div class="metric-title">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M5 21v-2a7 7 0 0 1 14 0v2z"></path></svg>
-                  <h2>Leads</h2>
+                  <h2 data-i18n="leads">Leads</h2>
                 </div>
                 <span class="metric-percent">20%</span>
               </div>
@@ -226,7 +227,7 @@
               <div class="metric-heading">
                 <div class="metric-title">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="3"></circle><path d="M7 10h10l1 3-2 2-1 6H9l-1-6-2-2z"></path></svg>
-                  <h2>Customers</h2>
+                  <h2 data-i18n="customers">Customers</h2>
                 </div>
                 <span class="metric-percent">8%</span>
               </div>
@@ -238,7 +239,7 @@
 
         <section class="sliders-card card" aria-label="Response rates">
           <div class="slider-field">
-            <label for="lead-rate">Lead Response Rate</label>
+            <label for="lead-rate" data-i18n="leadResponseRate">Lead Response Rate</label>
             <div class="slider-line">
               <input id="lead-rate" type="range" min="0.01" max="100" step="0.01" value="40" style="--value:40%">
               <output for="lead-rate">40.00%</output>
@@ -246,7 +247,7 @@
           </div>
 
           <div class="slider-field">
-            <label for="prospect-rate">Prospect Response Rate</label>
+            <label for="prospect-rate" data-i18n="prospectResponseRate">Prospect Response Rate</label>
             <div class="slider-line">
               <input id="prospect-rate" type="range" min="0.01" max="100" step="0.01" value="20" style="--value:20%">
               <output for="prospect-rate">20.00%</output>
