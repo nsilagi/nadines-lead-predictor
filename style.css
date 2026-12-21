@@ -272,7 +272,7 @@ body {
   position: relative;
   display: flex;
   flex: 1;
-  min-height: 20px;
+  min-height: 10px;
   align-items: center;
   border-bottom: 0;
   z-index: 2;

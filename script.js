@@ -74,10 +74,101 @@ function exceedsMaximumDuration(startDate, endDate) {
   return endDate > maxEndDate;
 }
 
+const chartPlot = document.querySelector(".plot");
+if (!chartPlot) {
+  throw new Error("The monthly chart plot is missing.");
+}
+
+function renderChartRows(monthsCount) {
+  if (!Number.isInteger(monthsCount) || monthsCount < 1) {
+    throw new RangeError("The chart requires at least one month.");
+  }
+
+  const gridLines = chartPlot.querySelector(".grid-lines");
+  if (!gridLines) {
+    throw new Error("The monthly chart grid lines are missing.");
+  }
+
+  chartPlot.querySelectorAll(".month-row").forEach((row) => row.remove());
+
+  const rows = document.createDocumentFragment();
+  for (let month = 1; month <= monthsCount; month += 1) {
+    const ratio = month / monthsCount;
+    const prospects = Math.round(125 * ratio);
+    const leads = Math.round(25 * ratio);
+    const customers = Math.round(10 * ratio);
+
+    const row = document.createElement("div");
+    row.className = "month-row";
+
+    const monthNumber = document.createElement("span");
+    monthNumber.className = "month-number";
+    monthNumber.textContent = String(month);
+
+    const barTrack = document.createElement("div");
+    barTrack.className = "bar-track";
+    barTrack.style.setProperty(
+      "--prospects-width",
+      `${Math.min(100, (prospects / 120) * 100)}%`,
+    );
+    barTrack.style.setProperty(
+      "--leads-width",
+      `${Math.min(100, (leads / 120) * 100)}%`,
+    );
+    barTrack.style.setProperty(
+      "--customers-width",
+      `${Math.min(100, (customers / 120) * 100)}%`,
+    );
+
+    const prospectsBar = document.createElement("span");
+    prospectsBar.className = "bar bar-prospects prospects";
+
+    const leadsBar = document.createElement("span");
+    leadsBar.className = "bar bar-leads leads";
+
+    const customersBar = document.createElement("span");
+    customersBar.className = "bar bar-customers customers";
+
+    const tooltip = document.createElement("div");
+    tooltip.className = "tooltip row-tooltip";
+    tooltip.setAttribute(
+      "aria-label",
+      `Month #${month}: Prospects ${prospects}, Leads ${leads}, Customers ${customers}`,
+    );
+
+    const tooltipTitle = document.createElement("strong");
+    tooltipTitle.textContent = `Month #${month}`;
+    tooltip.append(tooltipTitle);
+
+    for (const [label, value] of [
+      ["Prospects", prospects],
+      ["Leads", leads],
+      ["Customers", customers],
+    ]) {
+      const tooltipValue = document.createElement("span");
+      tooltipValue.textContent = `${label}: ${value}`;
+      tooltip.append(tooltipValue);
+    }
+
+    barTrack.append(prospectsBar, leadsBar, customersBar, tooltip);
+    row.append(monthNumber, barTrack);
+    rows.append(row);
+  }
+
+  chartPlot.insertBefore(rows, gridLines);
+  chartPlot.classList.toggle("is-scrollable", monthsCount > 12);
+}
+
 const campaignStartInput = document.getElementById("campaign-start");
 const campaignEndInput = document.getElementById("campaign-end");
 const campaignDateWarning = document.getElementById("campaign-date-warning");
 let lastCampaignDates;
+
+function setCampaignMonths(months) {
+  state.months = months;
+  renderChartRows(state.months);
+  console.log("Campaign months:", state.months);
+}
 
 function updateCampaignMonths() {
   const startDateStr = campaignStartInput.value;
@@ -99,9 +190,8 @@ function updateCampaignMonths() {
     campaignDateWarning.textContent = warning;
     campaignStartInput.setAttribute("aria-invalid", String(!startDateStr));
     campaignEndInput.setAttribute("aria-invalid", String(!endDateStr));
-    state.months = 1;
+    setCampaignMonths(1);
     console.warn(warning);
-    console.log("Campaign months:", state.months);
     return;
   }
 
@@ -112,9 +202,8 @@ function updateCampaignMonths() {
     campaignDateWarning.textContent = warning;
     campaignStartInput.setAttribute("aria-invalid", String(startYearOutOfRange));
     campaignEndInput.setAttribute("aria-invalid", String(endYearOutOfRange));
-    state.months = 1;
+    setCampaignMonths(1);
     console.warn(warning);
-    console.log("Campaign months:", state.months);
     return;
   }
 
@@ -126,9 +215,8 @@ function updateCampaignMonths() {
     campaignDateWarning.textContent = warning;
     campaignStartInput.setAttribute("aria-invalid", String(!startDate));
     campaignEndInput.setAttribute("aria-invalid", String(!endDate));
-    state.months = 1;
+    setCampaignMonths(1);
     console.warn(warning);
-    console.log("Campaign months:", state.months);
     return;
   }
 
@@ -137,9 +225,8 @@ function updateCampaignMonths() {
     campaignDateWarning.textContent = warning;
     campaignStartInput.setAttribute("aria-invalid", "true");
     campaignEndInput.setAttribute("aria-invalid", "true");
-    state.months = 1;
+    setCampaignMonths(1);
     console.warn(warning);
-    console.log("Campaign months:", state.months);
     return;
   }
 
@@ -151,13 +238,11 @@ function updateCampaignMonths() {
   if (calculatedMonths > 24 || exceedsMaximumDuration(startDate, endDate)) {
     const warning = "Maximum campaign duration is 24 months";
     campaignDateWarning.textContent = warning;
-    state.months = 24;
+    setCampaignMonths(24);
     console.warn(warning);
   } else {
-    state.months = calculatedMonths;
+    setCampaignMonths(calculatedMonths);
   }
-
-  console.log("Campaign months:", state.months);
 }
 
 campaignStartInput.addEventListener("input", updateCampaignMonths);
