@@ -74,6 +74,14 @@ function exceedsMaximumDuration(startDate, endDate) {
   return endDate > maxEndDate;
 }
 
+function updateSliderUI(slider, outputEl) {
+  outputEl.textContent = `${Number(slider.value).toFixed(2)}%`;
+  const min = 0.01;
+  const max = 100;
+  const fillPercent = ((Number(slider.value) - min) / (max - min)) * 100;
+  slider.style.setProperty("--value", `${fillPercent}%`);
+}
+
 const chartPlot = document.querySelector(".plot");
 if (!chartPlot) {
   throw new Error("The monthly chart plot is missing.");
@@ -249,5 +257,39 @@ campaignStartInput.addEventListener("input", updateCampaignMonths);
 campaignStartInput.addEventListener("change", updateCampaignMonths);
 campaignEndInput.addEventListener("input", updateCampaignMonths);
 campaignEndInput.addEventListener("change", updateCampaignMonths);
+
+document.addEventListener("DOMContentLoaded", () => {
+  const leadRateSlider = document.getElementById("lead-rate");
+  const prospectRateSlider = document.getElementById("prospect-rate");
+  const leadRateOutput = document.querySelector('output[for="lead-rate"]');
+  const prospectRateOutput = document.querySelector('output[for="prospect-rate"]');
+
+  if (!leadRateSlider || !prospectRateSlider || !leadRateOutput || !prospectRateOutput) {
+    throw new Error("The response rate sliders or outputs are missing.");
+  }
+
+  for (const slider of [leadRateSlider, prospectRateSlider]) {
+    slider.min = "0.01";
+    slider.max = "100";
+    slider.step = "0.01";
+  }
+
+  leadRateSlider.value = "40";
+  prospectRateSlider.value = "20";
+  state.leadRate = 40;
+  state.prospectRate = 20;
+
+  updateSliderUI(leadRateSlider, leadRateOutput);
+  updateSliderUI(prospectRateSlider, prospectRateOutput);
+
+  leadRateSlider.addEventListener("input", () => {
+    updateSliderUI(leadRateSlider, leadRateOutput);
+    state.leadRate = Number(leadRateSlider.value);
+  });
+  prospectRateSlider.addEventListener("input", () => {
+    updateSliderUI(prospectRateSlider, prospectRateOutput);
+    state.prospectRate = Number(prospectRateSlider.value);
+  });
+});
 
 updateCampaignMonths();
