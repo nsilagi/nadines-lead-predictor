@@ -121,6 +121,13 @@ body {
   position: relative;
 }
 
+.date-warning,
+.field-warning {
+  color: #f87171;
+  font-size: 11px;
+  line-height: 1.2;
+}
+
 .date-warning {
   position: absolute;
   top: calc(100% + 3px);
@@ -128,9 +135,10 @@ body {
   z-index: 4;
   max-width: 100%;
   margin: 0;
-  color: #f87171;
-  font-size: 11px;
-  line-height: 1.2;
+}
+
+.field-warning {
+  margin: 0;
 }
 
 .field-group label,
