@@ -2,6 +2,7 @@ const state = {
   months: 0,
   leadRate: 40,
   prospectRate: 20,
+  currency: "$",
 };
 
 const datePattern = /^\d{4}-\d{2}-\d{2}$/;
@@ -185,7 +186,27 @@ const revenueInput = document.getElementById("total-revenue");
 const orderValueInput = document.getElementById("order-value");
 const revenueWarning = document.getElementById("revenue-warning");
 const orderValueWarning = document.getElementById("order-value-warning");
+const currencySelect = document.getElementById("currency");
+const currencyPrefixes = document.querySelectorAll(".input-prefix span");
 let lastCampaignDates;
+
+function updateCurrency() {
+  const currency = state.currency;
+  const paddingLeft = currency.length === 1
+    ? "29px"
+    : `${29 + (currency.length - 1) * 10}px`;
+
+  currencyPrefixes.forEach((prefix) => {
+    prefix.textContent = currency;
+    prefix.nextElementSibling.style.paddingLeft = paddingLeft;
+  });
+}
+
+currencySelect.addEventListener("change", () => {
+  state.currency = currencySelect.value;
+  updateCurrency();
+});
+updateCurrency();
 
 function updateFieldValidation(input, warning, value, message) {
   const isInvalid = !Number.isFinite(value) || value <= 0;
